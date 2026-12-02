@@ -122,9 +122,10 @@ public static class CrashHandler
             sw.WriteLine($"Versão do runtime: {Environment.Version}");
             sw.WriteLine($"SO: {Environment.OSVersion}");
         }
-        catch
+        catch (Exception logEx)
         {
-            // Se não conseguir gravar o log, não há mais o que fazer
+            // Se não conseguir gravar o log, imprime o motivo no stderr para diagnóstico
+            Console.Error.WriteLine($"[openkh] falha ao gravar crash log: {logEx.Message}");
         }
     }
 }
