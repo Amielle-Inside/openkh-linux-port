@@ -113,12 +113,24 @@ ifndef TOOL
 endif
 	@bash $(SCRIPTS_DIR)/run.sh ui $(TOOL)
 
+# Mapa APP -> projeto (nome exato do diretório/csproj)
+# Ex: APP=dpdviewer -> PROJECT=DpdViewer (diretorio OpenKh.Gui.DpdViewer)
+ifeq ($(APP),dpdviewer)
+  PROJECT := DpdViewer
+else ifeq ($(APP),launcher)
+  PROJECT := Launcher
+else ifeq ($(APP),modsmanager)
+  PROJECT := ModsManager
+else
+  $(error APP desconhecido: $(APP). Use dpdviewer|launcher|modsmanager)
+endif
+
 publish:
 ifndef APP
 	@echo "ERRO: APP não especificado. Use: make publish APP=dpdviewer"
 	@exit 1
 endif
-	@dotnet publish src/OpenKh.Gui.$(APP)/OpenKh.Gui.$(APP).csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -o dist/$(APP)/app/
+	@dotnet publish src/OpenKh.Gui.$(PROJECT)/OpenKh.Gui.$(PROJECT).csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -o dist/$(APP)/app/
 	@bash $(SCRIPTS_DIR)/generate-launcher.sh $(APP)
 
 appimage:

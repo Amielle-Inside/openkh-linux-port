@@ -33,6 +33,7 @@ test-results/**/*.png
 test-results/**/*.jpg
 test-results/**/*.dmp
 test-results/**/*.trx
+tests/*/TestResults/
 *.dmp
 /core
 core.[0-9]*
