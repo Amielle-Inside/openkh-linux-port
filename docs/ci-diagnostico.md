@@ -4,17 +4,17 @@
 
 ### PR #4 `fix(ci-green)` — Job `build-and-test (10.0.x)`
 
-**Erro:** `MSBUILD : error MSB1003: Specify a project or solution file. The current working directory does not contain a project or solution file.`
+**Erro:** `error: can't open patch 'OpenKh.Tools.ModManager/../../../patches/modmanager-linux/*.patch': No such file or directory`
 
-**Comando que falhou:** `dotnet test tests/ -c Release --no-build`
+**Comando que falhou:** `git apply ../../../patches/modmanager-linux/*.patch || true`
 
-**Causa:** O diretório `tests/` não contém um arquivo de projeto (.csproj ou .sln) diretamente; ele contém subpastas (`OpenKh.Gui.Tests/`, `OpenKh.Gui.HeadlessTests/`). O `dotnet test tests/ --no-build` tenta encontrar um projeto na pasta `tests/` e falha.
+**Causa:** O CI faz `cd upstream-modmanager/OpenKh.Tools.ModManager` e depois tenta aplicar patches com o caminho relativo `../../../patches/...`, que não resolve corretamente a partir do diretório do submódulo. Além disso, o `|| true` escondia o erro.
 
-**Job:** https://github.com/Amielle-Inside/openkh-linux-port/actions/runs/46814970850
+**Job:** https://github.com/Amielle-Inside/openkh-linux-port/actions/runs/46814970850/job/143234230031
 
 ### PR #3 `fix(repo-hygiene)` — Job `build-and-test (10.0.x)`
 
-**Erro:** Mesma causa (`dotnet test tests/ --no-build`). O job 8.0.x foi cancelado por `fail-fast` da matriz.
+**Erro:** `MSBUILD : error MSB1003: Specify a project or solution file.` (comando `dotnet test tests/ -c Release --no-build`)
 
 **Job:** https://github.com/Amielle-Inside/openkh-linux-port/actions/runs/46814758353
 
