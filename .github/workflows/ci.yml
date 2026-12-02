@@ -18,13 +18,9 @@ jobs:
         with:
           submodules: false
 
-      - name: Inicializar submódulo openkh-source (do remoto)
+      - name: Inicializar submódulos (openkh-source + upstream-modmanager)
         run: |
-          git submodule update --init --recursive openkh-source
-
-      - name: Inicializar submódulo upstream-modmanager no pin público
-        run: |
-          git submodule update --init upstream-modmanager
+          git submodule update --init --recursive
           git -C upstream-modmanager checkout 59a1b19765b48de7e73e2bdc5df74273b351b4e1
 
       - name: Setup .NET ${{ matrix.dotnet }}
