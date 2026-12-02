@@ -78,17 +78,17 @@ internal static class Program
                 backend = envBackend;
         }
 
-        // Teste automático de crash forçado: OPENKH_TEST_CRASH=1
-        if (Environment.GetEnvironmentVariable("OPENKH_TEST_CRASH") == "1")
-        {
-            throw new InvalidOperationException("OPENKH_TEST_CRASH=1: exceção forçada para teste de logging.");
-        }
-
         CrashHandler.Register("DpdViewer", backend);
         StartupWatchdog.Start("DpdViewer", backend);
 
         try
         {
+            // Teste automático de crash forçado: OPENKH_TEST_CRASH=1
+            if (Environment.GetEnvironmentVariable("OPENKH_TEST_CRASH") == "1")
+            {
+                throw new InvalidOperationException("OPENKH_TEST_CRASH=1: exceção forçada para teste de logging.");
+            }
+
             var app = BuildAvaloniaApp(backend).StartWithClassicDesktopLifetime(args, lifetime =>
             {
                 if (smokeTest)
