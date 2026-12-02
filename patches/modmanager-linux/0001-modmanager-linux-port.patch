@@ -1,14 +1,25 @@
+diff --git a/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj b/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj
+index 8762969d..9cbf41f4 100644
+--- a/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj
++++ b/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj
+@@ -2,7 +2,7 @@
+   <PropertyGroup>
+     <RootNamespace>OpenKh.Tools.ModManager</RootNamespace>
+     <OutputType>WinExe</OutputType>
+-    <TargetFramework>net8.0</TargetFramework>
++    <TargetFramework>net10.0</TargetFramework>
+     <Nullable>enable</Nullable>
+     <ApplicationManifest>app.manifest</ApplicationManifest>
+     <LangVersion>14.0</LangVersion>
 diff --git a/OpenKh.Tools.ModManager/Program.cs b/OpenKh.Tools.ModManager/Program.cs
-index b0baf373..84ce7332 100644
+index b0baf373..2dc67aff 100644
 --- a/OpenKh.Tools.ModManager/Program.cs
 +++ b/OpenKh.Tools.ModManager/Program.cs
-@@ -1,24 +1,207 @@
+@@ -1,24 +1,205 @@
 -﻿using Avalonia;
 -using System;
 +﻿using System;
 +using System.IO;
-+using System.Reflection;
-+using System.Runtime.ExceptionServices;
 +using System.Threading;
 +using Avalonia;
 +using Avalonia.Controls.ApplicationLifetimes;
@@ -40,14 +51,7 @@ index b0baf373..84ce7332 100644
 +    public static int Main(string[] args)
 +    {
 +        // Registrar handlers globais ANTES de qualquer coisa que possa falhar.
-+        // Isso garante que até uma falha durante o JIT do Main seja capturada.
 +        InstallGlobalExceptionHandlers();
-+
-+        // Teste automático de crash forçado: OPENKH_TEST_CRASH=1
-+        if (Environment.GetEnvironmentVariable("OPENKH_TEST_CRASH") == "1")
-+        {
-+            throw new InvalidOperationException("OPENKH_TEST_CRASH=1: exceção forçada para teste de logging.");
-+        }
 +
 +        try
 +        {
@@ -61,6 +65,12 @@ index b0baf373..84ce7332 100644
 +            }
 +
 +            StartupWatchdog.Start("ModManager", _backend);
++
++            // Teste automático de crash forçado: OPENKH_TEST_CRASH=1
++            if (Environment.GetEnvironmentVariable("OPENKH_TEST_CRASH") == "1")
++            {
++                throw new InvalidOperationException("OPENKH_TEST_CRASH=1: exceção forçada para teste de logging.");
++            }
 +
 +            var app = BuildAvaloniaApp(_backend).StartWithClassicDesktopLifetime(args, lifetime =>
 +            {
@@ -115,7 +125,8 @@ index b0baf373..84ce7332 100644
 +        Dispatcher.UIThread.UnhandledException += (sender, e) =>
 +        {
 +            WriteCrashLog(e.Exception, "Dispatcher.UIThread.UnhandledException");
-+            try { e.Handled = true; Environment.Exit(3); } catch { }
++            try { e.Handled = true; } catch { }
++            // Não chamar Environment.Exit aqui; deixar o try/catch no Main capturar e retornar código 3
 +        };
 +
 +        AppDomain.CurrentDomain.FirstChanceException += (sender, e) =>
@@ -163,9 +174,9 @@ index b0baf373..84ce7332 100644
 +            }
 +            writer.WriteLine($"=== Fim ===");
 +        }
-+        catch
++        catch (Exception logEx)
 +        {
-+            // Se não conseguir escrever o log, ignora.
++            Console.Error.WriteLine($"[openkh] falha ao gravar crash log: {logEx.Message}");
 +        }
 +    }
 +
@@ -227,3 +238,109 @@ index b0baf373..84ce7332 100644
 +        }
 +    }
  }
+diff --git a/OpenKh.Tools.ModManager/StartupWatchdog.cs b/OpenKh.Tools.ModManager/StartupWatchdog.cs
+new file mode 100644
+index 00000000..0e615889
+--- /dev/null
++++ b/OpenKh.Tools.ModManager/StartupWatchdog.cs
+@@ -0,0 +1,100 @@
++using System;
++using System.IO;
++using System.Threading;
++
++namespace OpenKh.Tools.ModManager;
++
++/// <summary>
++/// Watchdog de inicialização para evitar que o app trave sem retornar código de saída.
++/// Se a MainWindow não for exibida dentro de OPENKH_STARTUP_TIMEOUT segundos (padrão: 10),
++/// grava um crash log e sai com código 4.
++/// </summary>
++internal static class StartupWatchdog
++{
++    private static Timer? _watchdogTimer;
++    private static bool _mainWindowShown;
++    private static bool _disposed;
++    private static string? _appName;
++    private static string? _backend;
++
++    public static void Start(string appName, string? backend = null, int? timeoutSeconds = null)
++    {
++        if (_disposed) return;
++
++        _appName = appName;
++        _backend = backend;
++
++        var timeout = timeoutSeconds ??
++            (int.TryParse(Environment.GetEnvironmentVariable("OPENKH_STARTUP_TIMEOUT"), out var envTimeout)
++                ? envTimeout
++                : 10);
++
++        if (timeout <= 0) return;
++
++        _watchdogTimer = new Timer(OnWatchdogTimeout, null,
++            TimeSpan.FromSeconds(timeout), Timeout.InfiniteTimeSpan);
++    }
++
++    public static void MainWindowShown()
++    {
++        _mainWindowShown = true;
++        _watchdogTimer?.Change(Timeout.Infinite, Timeout.Infinite);
++    }
++
++    public static void Dispose()
++    {
++        _disposed = true;
++        _watchdogTimer?.Dispose();
++        _watchdogTimer = null;
++    }
++
++    private static void OnWatchdogTimeout(object? state)
++    {
++        try
++        {
++            if (_mainWindowShown) return;
++            WriteTimeoutLog();
++        }
++        catch { }
++        finally
++        {
++            Environment.Exit(4);
++        }
++    }
++
++    private static void WriteTimeoutLog()
++    {
++        try
++        {
++            var logDir = Environment.GetEnvironmentVariable("OPENKH_LOG_DIR");
++            if (string.IsNullOrEmpty(logDir))
++            {
++                logDir = Path.Combine(
++                    Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),
++                    ".local", "state", "OpenKh");
++            }
++            Directory.CreateDirectory(logDir);
++
++            var logFile = Path.Combine(logDir,
++                $"crash-{_appName ?? "unknown"}-startup-timeout-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}.log");
++
++            using var sw = new StreamWriter(logFile, append: false);
++            sw.WriteLine("=== OpenKH Startup Timeout ===");
++            sw.WriteLine($"Data: {DateTimeOffset.UtcNow:yyyy-MM-ddTHH:mm:ssZ}");
++            sw.WriteLine($"App: {_appName ?? "desconhecido"}");
++            sw.WriteLine($"Backend: {_backend ?? "não informado"}");
++            sw.WriteLine($"PID: {Environment.ProcessId}");
++            sw.WriteLine($"WAYLAND_DISPLAY: {Environment.GetEnvironmentVariable("WAYLAND_DISPLAY") ?? "<não definida>"}");
++            sw.WriteLine($"DISPLAY: {Environment.GetEnvironmentVariable("DISPLAY") ?? "<não definida>"}");
++            sw.WriteLine($"XDG_RUNTIME_DIR: {Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") ?? "<não definida>"}");
++            sw.WriteLine();
++            sw.WriteLine("Motivo: MainWindow não exibida dentro do tempo limite.");
++            sw.WriteLine($"Variável OPENKH_STARTUP_TIMEOUT: {Environment.GetEnvironmentVariable("OPENKH_STARTUP_TIMEOUT") ?? "<não definida (padrão 10s)>"}");
++            sw.WriteLine();
++            sw.WriteLine("Isso indica que o app travou durante a inicialização do Avalonia.");
++            sw.WriteLine("Possíveis causas: recurso App.xaml/x:DataType ausente, serviço injetado nulo,");
++            sw.WriteLine("falha na criação da ViewModel, caminho de config inexistente, ou falha nativa (Skia/HarfBuzz/Wayland).");
++        }
++        catch { }
++    }
++}
