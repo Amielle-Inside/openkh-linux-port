@@ -10,6 +10,7 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         dotnet: ['8.0.x', '10.0.x']
     steps:
@@ -37,10 +38,7 @@ jobs:
       - name: Build Caminho A (ModManager PR #1288) com patches
         if: matrix.dotnet == '10.0.x'
         run: |
-          mkdir -p patches/modmanager-linux/applied
-          cd upstream-modmanager/OpenKh.Tools.ModManager
-          git apply ../../../patches/modmanager-linux/*.patch || true
-          cd ../../..
+          bash scripts/apply-patches.sh upstream-modmanager
           dotnet build upstream-modmanager/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj -c Release -r linux-x64 --self-contained true
 
       - name: Testes L1 e L3 (headless, Avalonia.Headless)
