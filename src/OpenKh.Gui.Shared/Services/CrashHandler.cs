@@ -66,7 +66,7 @@ public static class CrashHandler
         Environment.Exit(3);
     }
 
-    private static void WriteCrashLog(Exception ex, string source)
+    public static void WriteCrashLog(Exception ex, string source)
     {
         try
         {
