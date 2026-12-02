@@ -48,8 +48,14 @@ ls -la "$PATCH_DIR"
 echo "================================"
 
 APLIED=0
-for patch in "$PATCH_DIR"/*.patch; do
-  patch_name="$(basename "$patch")"
+# Aplicar apenas patches conhecidos (0001 e 0002), ignorando qualquer arquivo extra
+# que possa estar no diretorio (ex: 0005 deixado por rebase/merge anterior)
+for patch_name in 0001-modmanager-linux-port.patch 0002-global-json.patch; do
+  patch="$PATCH_DIR/$patch_name"
+  if [[ ! -f "$patch" ]]; then
+    echo "ERRO: Patch nao encontrado: $patch" >&2
+    exit 1
+  fi
   echo "  Aplicando: $patch_name"
   if ! git apply --check "$patch" 2>/dev/null; then
     echo "  ERRO: Falha no check do patch $patch_name" >&2
