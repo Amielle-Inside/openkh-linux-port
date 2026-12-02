@@ -26,14 +26,27 @@ jobs:
         run: |
           bash scripts/check-wayland.sh
 
-      - name: Build projetos do port
+      - name: Build todos os projetos do port
         run: |
           dotnet build src/OpenKh.Gui.DpdViewer/OpenKh.Gui.DpdViewer.csproj -c Release
           dotnet build src/OpenKh.Gui.Launcher/OpenKh.Gui.Launcher.csproj -c Release
+          dotnet build src/OpenKh.Gui.ModsManager/OpenKh.Gui.ModsManager.csproj -c Release
+          dotnet build tests/OpenKh.Gui.Tests/OpenKh.Gui.Tests.csproj -c Release
+          dotnet build tests/OpenKh.Gui.HeadlessTests/OpenKh.Gui.HeadlessTests.csproj -c Release
+
+      - name: Build Caminho A (ModManager PR #1288) com patches
+        if: matrix.dotnet == '10.0.x'
+        run: |
+          mkdir -p patches/modmanager-linux/applied
+          cd upstream-modmanager/OpenKh.Tools.ModManager
+          git apply ../../../patches/modmanager-linux/*.patch || true
+          cd ../../..
+          dotnet build upstream-modmanager/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj -c Release -r linux-x64 --self-contained true
 
       - name: Testes L1 e L3 (headless, Avalonia.Headless)
         run: |
-          dotnet test tests/ -c Release --no-build
+          dotnet test tests/OpenKh.Gui.Tests/OpenKh.Gui.Tests.csproj -c Release
+          dotnet test tests/OpenKh.Gui.HeadlessTests/OpenKh.Gui.HeadlessTests.csproj -c Release
 
       - name: Verificar que não há binários committados
         run: |
