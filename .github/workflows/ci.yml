@@ -10,12 +10,18 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         dotnet: ['8.0.x', '10.0.x']
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: recursive
+          submodules: false
+
+      - name: Inicializar submódulos (openkh-source + upstream-modmanager)
+        run: |
+          git submodule update --init --recursive
+          git -C upstream-modmanager checkout 59a1b19765b48de7e73e2bdc5df74273b351b4e1
 
       - name: Setup .NET ${{ matrix.dotnet }}
         uses: actions/setup-dotnet@v6
@@ -26,14 +32,28 @@ jobs:
         run: |
           bash scripts/check-wayland.sh
 
-      - name: Build projetos do port
+      - name: Build todos os projetos do port
         run: |
           dotnet build src/OpenKh.Gui.DpdViewer/OpenKh.Gui.DpdViewer.csproj -c Release
           dotnet build src/OpenKh.Gui.Launcher/OpenKh.Gui.Launcher.csproj -c Release
+          dotnet build src/OpenKh.Gui.ModsManager/OpenKh.Gui.ModsManager.csproj -c Release
+          dotnet build tests/OpenKh.Gui.Tests/OpenKh.Gui.Tests.csproj -c Release
+          dotnet build tests/OpenKh.Gui.HeadlessTests/OpenKh.Gui.HeadlessTests.csproj -c Release
+
+      - name: Build Caminho A (ModManager PR #1288) com patches
+        if: matrix.dotnet == '10.0.x'
+        run: |
+          bash scripts/apply-patches.sh upstream-modmanager
+          echo "=== Diagnostic: Program.cs head ==="
+          head -15 upstream-modmanager/OpenKh.Tools.ModManager/Program.cs
+          echo "=== Diagnostic: csproj Avalonia.Wayland ==="
+          grep Avalonia.Wayland upstream-modmanager/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj || echo "NOT FOUND"
+          dotnet build upstream-modmanager/OpenKh.Tools.ModManager/OpenKh.Tools.ModManager.csproj -c Release -r linux-x64 --self-contained true
 
       - name: Testes L1 e L3 (headless, Avalonia.Headless)
         run: |
-          dotnet test tests/ -c Release --no-build
+          dotnet test tests/OpenKh.Gui.Tests/OpenKh.Gui.Tests.csproj -c Release
+          dotnet test tests/OpenKh.Gui.HeadlessTests/OpenKh.Gui.HeadlessTests.csproj -c Release
 
       - name: Verificar que não há binários committados
         run: |
