@@ -1,0 +1,229 @@
+diff --git a/OpenKh.Tools.ModManager/Program.cs b/OpenKh.Tools.ModManager/Program.cs
+index b0baf373..84ce7332 100644
+--- a/OpenKh.Tools.ModManager/Program.cs
++++ b/OpenKh.Tools.ModManager/Program.cs
+@@ -1,24 +1,207 @@
+-﻿using Avalonia;
+-using System;
++﻿using System;
++using System.IO;
++using System.Reflection;
++using System.Runtime.ExceptionServices;
++using System.Threading;
++using Avalonia;
++using Avalonia.Controls.ApplicationLifetimes;
++using Avalonia.Threading;
+ 
+ namespace OpenKh.Tools.ModManager;
+ 
+ sealed class Program
+ {
+-    // Initialization code. Don't use any Avalonia, third-party APIs or any
+-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
+-    // yet and stuff might break.
++    private static string _backend = "auto";
++    private static bool _smokeTest = false;
++
+     [STAThread]
+-    public static void Main(string[] args) => BuildAvaloniaApp()
+-        .StartWithClassicDesktopLifetime(args);
+-
+-    // Avalonia configuration, don't remove; also used by visual designer.
+-    public static AppBuilder BuildAvaloniaApp()
+-        => AppBuilder.Configure<App>()
+-            .UsePlatformDetect()
+-#if DEBUG
+-            .WithDeveloperTools()
+-#endif
+-            .WithInterFont()
+-            .LogToTrace();
++    public static int Main(string[] args)
++    {
++        // Registrar handlers globais ANTES de qualquer coisa que possa falhar.
++        // Isso garante que até uma falha durante o JIT do Main seja capturada.
++        InstallGlobalExceptionHandlers();
++
++        // Teste automático de crash forçado: OPENKH_TEST_CRASH=1
++        if (Environment.GetEnvironmentVariable("OPENKH_TEST_CRASH") == "1")
++        {
++            throw new InvalidOperationException("OPENKH_TEST_CRASH=1: exceção forçada para teste de logging.");
++        }
++
++        try
++        {
++            ParseArgs(args);
++
++            if (_backend == "auto")
++            {
++                var envBackend = Environment.GetEnvironmentVariable("OPENKH_BACKEND");
++                if (!string.IsNullOrEmpty(envBackend))
++                    _backend = envBackend;
++            }
++
++            StartupWatchdog.Start("ModManager", _backend);
++
++            var app = BuildAvaloniaApp(_backend).StartWithClassicDesktopLifetime(args, lifetime =>
++            {
++                if (_smokeTest)
++                {
++                    // Janela foi exibida: desabilita o watchdog
++                    StartupWatchdog.MainWindowShown();
++
++                    var timer = new Timer(_ =>
++                    {
++                        Dispatcher.UIThread.Post(() =>
++                        {
++                            lifetime.MainWindow?.Close();
++                        });
++                    }, null, TimeSpan.FromSeconds(5), Timeout.InfiniteTimeSpan);
++                }
++                else
++                {
++                    StartupWatchdog.MainWindowShown();
++                }
++            });
++
++            StartupWatchdog.Dispose();
++
++            return 0;
++        }
++        catch (Exception ex)
++        {
++            StartupWatchdog.Dispose();
++            WriteCrashLog(ex, "Main");
++            Console.Error.WriteLine($"OpenKH ModManager falhou na inicialização: {ex.GetType().Name}: {ex.Message}");
++            Console.Error.WriteLine(ex.StackTrace);
++            return 3;
++        }
++    }
++
++    private static void InstallGlobalExceptionHandlers()
++    {
++        AppDomain.CurrentDomain.UnhandledException += (sender, e) =>
++        {
++            var ex = e.ExceptionObject as Exception ?? new Exception(e.ExceptionObject?.ToString() ?? "exceção desconhecida");
++            WriteCrashLog(ex, "AppDomain.UnhandledException");
++            try { Environment.Exit(3); } catch { }
++        };
++
++        TaskScheduler.UnobservedTaskException += (sender, e) =>
++        {
++            WriteCrashLog(e.Exception, "TaskScheduler.UnobservedTaskException");
++            try { e.SetObserved(); } catch { }
++        };
++
++        Dispatcher.UIThread.UnhandledException += (sender, e) =>
++        {
++            WriteCrashLog(e.Exception, "Dispatcher.UIThread.UnhandledException");
++            try { e.Handled = true; Environment.Exit(3); } catch { }
++        };
++
++        AppDomain.CurrentDomain.FirstChanceException += (sender, e) =>
++        {
++            // Não logar first-chance (muito ruidoso), apenas observar.
++        };
++    }
++
++    private static void WriteCrashLog(Exception ex, string source)
++    {
++        try
++        {
++            // Preferir OPENKH_LOG_DIR (dentro do port), com fallback para ~/.local/state/OpenKh
++            var logDir = Environment.GetEnvironmentVariable("OPENKH_LOG_DIR");
++            if (string.IsNullOrEmpty(logDir))
++            {
++                logDir = Path.Combine(
++                    Environment.GetEnvironmentVariable("XDG_STATE_HOME") ??
++                    Path.Combine(Environment.GetEnvironmentVariable("HOME") ?? "/tmp", ".local", "state"),
++                    "OpenKh");
++            }
++            Directory.CreateDirectory(logDir);
++
++            var logPath = Path.Combine(logDir, $"crash-modmanager-{DateTimeOffset.UtcNow:yyyyMMdd-HHmmss}.log");
++            using var writer = new StreamWriter(logPath, append: false);
++            writer.WriteLine($"=== OpenKH ModManager Crash Log ===");
++            writer.WriteLine($"Data: {DateTimeOffset.UtcNow:O}");
++            writer.WriteLine($"Fonte: {source}");
++            writer.WriteLine($"Backend: {_backend}");
++            writer.WriteLine($"SmokeTest: {_smokeTest}");
++            writer.WriteLine($"WAYLAND_DISPLAY: {Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")}");
++            writer.WriteLine($"DISPLAY: {Environment.GetEnvironmentVariable("DISPLAY")}");
++            writer.WriteLine($"XDG_RUNTIME_DIR: {Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR")}");
++            writer.WriteLine($"Tipo: {ex.GetType().FullName}");
++            writer.WriteLine($"Mensagem: {ex.Message}");
++            writer.WriteLine($"StackTrace:");
++            writer.WriteLine(ex.StackTrace);
++            if (ex.InnerException != null)
++            {
++                writer.WriteLine($"--- InnerException ---");
++                writer.WriteLine($"Tipo: {ex.InnerException.GetType().FullName}");
++                writer.WriteLine($"Mensagem: {ex.InnerException.Message}");
++                writer.WriteLine($"StackTrace:");
++                writer.WriteLine(ex.InnerException.StackTrace);
++            }
++            writer.WriteLine($"=== Fim ===");
++        }
++        catch
++        {
++            // Se não conseguir escrever o log, ignora.
++        }
++    }
++
++    private static void ParseArgs(string[] args)
++    {
++        for (int i = 0; i < args.Length; i++)
++        {
++            if (args[i] == "--smoke-test")
++                _smokeTest = true;
++            else if (args[i] == "--backend" && i + 1 < args.Length)
++                _backend = args[++i];
++            else if (args[i].StartsWith("--backend="))
++                _backend = args[i][10..];
++        }
++    }
++
++    public static AppBuilder BuildAvaloniaApp(string backend)
++    {
++        switch (backend)
++        {
++            case "wayland":
++                if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
++                {
++                    Console.Error.WriteLine("OpenKH GUI requer WAYLAND_DISPLAY definido para backend=wayland.");
++                    Environment.Exit(2);
++                }
++                Console.WriteLine("Backend: wayland");
++                return AppBuilder.Configure<App>()
++                    .UseWayland()
++                    .UseSkia()
++                    .UseHarfBuzz()
++                    .LogToTrace();
++
++            case "x11":
++                Console.WriteLine("Backend: x11 (XWayland)");
++                return AppBuilder.Configure<App>()
++                    .UseX11()
++                    .UseSkia()
++                    .UseHarfBuzz()
++                    .LogToTrace();
++
++            case "auto":
++            default:
++                if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("WAYLAND_DISPLAY")))
++                {
++                    Console.WriteLine("Backend: wayland");
++                    return AppBuilder.Configure<App>()
++                        .UseWayland()
++                        .UseSkia()
++                        .UseHarfBuzz()
++                        .LogToTrace();
++                }
++                Console.WriteLine("Backend: x11 (XWayland)");
++                return AppBuilder.Configure<App>()
++                    .UseX11()
++                    .UseSkia()
++                    .UseHarfBuzz()
++                    .LogToTrace();
++        }
++    }
+ }
