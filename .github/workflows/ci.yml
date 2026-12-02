@@ -20,7 +20,7 @@ jobs:
 
       - name: Inicializar submódulo openkh-source (do remoto)
         run: |
-          git submodule update --init openkh-source
+          git submodule update --init --recursive openkh-source
 
       - name: Inicializar submódulo upstream-modmanager no pin público
         run: |
