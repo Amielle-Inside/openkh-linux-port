@@ -3,58 +3,79 @@
 Port nativo do OpenKH para Linux, com GUI em Avalonia UI (Wayland-first + fallback XWayland),
 CLI headless, sem Wine, sem net8.0-windows.
 
-## Status
+## Status (gerado a partir de docs/status/GUI_PORT_STATUS.md)
 
-| App | Status | L0 | L1 | L2 | L3 | L4 | L5 |
-|-----|--------|----|----|----|----|----|----|
-| DpdViewer | ✅ Pronto | PASS | PASS | PASS | PASS | PASS (evidência de sessão real) | PARCIAL (sem display real no CI) |
-| Launcher | ⏳ Em andamento | PASS | PASS | PASS | PASS | PARCIAL (aguardando sessão real) | PARCIAL |
-| ModsManager (Caminho A) | ⏳ Em andamento | PASS | PASS | PASS | PASS | PENDENTE (crash 134 corrigido no código, aguardando validação na sessão real) | PARCIAL |
+| App | Status | L0 | L1 | L2 | L3 | L4 | L5 | Evidência |
+|-----|--------|----|----|----|----|----|----|-----------|
+| DpdViewer | ✅ L0–L3 PASS | PASS | PASS | PASS | PASS | PENDENTE (nova rodada necessária) | PARCIAL | [docs/status/GUI_PORT_STATUS.md](docs/status/GUI_PORT_STATUS.md) |
+| Launcher | ⏳ Em andamento | PASS | PASS | PASS | PASS | PENDENTE | PARCIAL | [docs/status/GUI_PORT_STATUS.md](docs/status/GUI_PORT_STATUS.md) |
+| ModsManager (Caminho A) | ⏳ Em andamento | PASS | PASS | PASS | PASS | PENDENTE (crash 134 corrigido no código, aguardando validação) | PARCIAL | [docs/status/GUI_PORT_STATUS.md](docs/status/GUI_PORT_STATUS.md) |
 
 Camadas:
 - **L0**: Verificação estática (sem WPF/Wine/net8.0-windows)
-- **L1**: Testes de segurança (Zip Slip, etc.)
-- **L2**: Smoke test CLI (4/4 comandos passando)
+- **L1**: Testes de unidade (incluindo Zip Slip)
+- **L2**: Smoke test CLI (18 comandos OpenKh.Command.*)
 - **L3**: Teste de inicialização headless (Avalonia.Headless)
-- **L4**: Teste de sessão gráfica real (requer usuário no Konsole)
+- **L4**: Teste de sessão gráfica real (requer usuário no Konsole — rodar `test-ui-session.sh`)
 - **L5**: Teste de pacote (.sh e AppImage)
 
-## Como rodar
+**Nenhum status é marcado como "Resolvido" ou "PASS" sem evidência datada e posterior ao último build.** Veja `docs/status/GUI_PORT_STATUS.md` para o estado detalhado e links de evidência.
+
+## Como rodar (num clone do repositório)
 
 ```bash
-cd /caminho/do/port
+# 1. Clonar com submódulos (obrigatório)
+git clone --recurse-submodules https://github.com/Amielle-Inside/openkh-linux-port.git
+cd openkh-linux-port
 
-# DPD Viewer
-./dist/dpdviewer/openkh-dpdviewer.sh --smoke-test
+# 2. Baixar o .NET SDK 8.0.416 (sem rpm-ostree)
+./scripts/install-deps.sh --verbose
 
-# Launcher
-./dist/launcher/openkh-launcher.sh --smoke-test
+# 3. Compilar todos os projetos
+./scripts/build.sh --verbose --configuration Release
 
-# Mods Manager (Caminho A - PR #1288)
-./dist/modmanager/openkh-modmanager.sh --smoke-test
+# 4. Executar bateria de testes (L0 a L3 headless)
+./scripts/test-all.sh --verbose
 
-# Variáveis de ambiente
-export OPENKH_BACKEND=wayland   # auto|wayland|x11
-export OPENKH_LOG_DIR=$PWD/logs  # padrão: <port>/logs
-export OPENKH_STARTUP_TIMEOUT=10 # segundos para watchdog de inicialização
+# 5. Abrir uma GUI nativa (ex.: DpdViewer)
+./scripts/run.sh ui dpdviewer --smoke-test
+
+# 6. Ou abrir o Mods Manager (Caminho A)
+./scripts/run.sh ui modmanager --smoke-test
 ```
+
+**Não existe `dist/` num clone limpo.** Os binários são gerados por `scripts/build.sh` e publicados por `make publish APP=<app>`.
+
+## Variáveis de ambiente
+
+| Variável | Padrão | Descrição |
+|----------|--------|-----------|
+| `OPENKH_PORT_DIR` | diretório do script | Diretório base do port |
+| `OPENKH_BACKEND` | `auto` | Backend da GUI: `auto`, `wayland`, `x11` |
+| `OPENKH_LOG_DIR` | `$OPENKH_PORT_DIR/logs` | Diretório de logs de sessão e crash |
+| `OPENKH_STARTUP_TIMEOUT` | `10` | Segundos para watchdog de inicialização (código 4) |
+| `OPENKH_GAME_DIR` | (não definido) | Diretório do jogo KH2 (obrigatório para operações de jogo) |
+| `OPENKH_TEST_CRASH` | (não definido) | `1` para forçar exceção e testar logging de crash |
 
 ## Logs
 
-Todos os lançadores gravam stdout+stderr em `$OPENKH_LOG_DIR/<app>-<data>.log`
-(padrão: `$OPENKH_PORT_DIR/logs`). A primeira linha do console mostra o caminho:
-`[openkh] log: <caminho completo>`
+Todos os lançadores gravam stdout+stderr em `$OPENKH_LOG_DIR/<app>-<data>.log`.
+A primeira linha do console mostra o caminho: `[openkh] log: <caminho completo>`.
 
 Crash logs são gravados em `$OPENKH_LOG_DIR/crash-<app>-<data>.log`.
 
-## Repositório
+## Submódulos
 
-Este repositório contém apenas o código do port e documentação.
-Os binários compilados, SDKs .NET, AppImages e arquivos do jogo NÃO são versionados.
-
-Submódulos:
 - `openkh-source` → https://github.com/OpenKH/OpenKh.git
-- `upstream-modmanager` → https://github.com/TopazTK/OpenKh.git (commit do PR #1288)
+- `upstream-modmanager` → https://github.com/OpenKH/OpenKh.git (commit do PR #1288)
+
+## Como contribuir
+
+Veja `CONTRIBUTING.md`. Resumo:
+1. Abra uma issue para discutir a mudança
+2. Crie um branch: `feat/<tema>`, `fix/<tema>`, `docs/<tema>`, `test/<tema>`, `chore/<tema>`
+3. Siga Conventional Commits: `feat(modmanager): ...`, `fix(launcher): ...`
+4. Envie um PR para `main`. O PR deve passar no check `docs-lint`.
 
 ## Aviso legal
 
