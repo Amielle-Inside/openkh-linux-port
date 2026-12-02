@@ -1,5 +1,7 @@
 # OpenKH Linux Native Port — Relatório Completo de Implementação e Status
 
+> **OBSOLETO** — Este documento é uma cópia histórica de 29/11/2026. Não refllete o estado atual do port. Consulte `docs/status/GUI_PORT_STATUS.md` para o status vigente.
+
 **Diretor do port:** `/run/media/system/consoles/games/archipelago/openkh/port/`
 **Usuário:** Amielle 🏳️‍⚧️ (Bazzite/Fedora Atomic, PT-BR)
 **Data:** 29 de novembro de 2026
