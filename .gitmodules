@@ -1,0 +1,6 @@
+[submodule "openkh-source"]
+	path = openkh-source
+	url = https://github.com/OpenKH/OpenKh.git
+[submodule "upstream-modmanager"]
+	path = upstream-modmanager
+	url = https://github.com/OpenKH/OpenKh.git
