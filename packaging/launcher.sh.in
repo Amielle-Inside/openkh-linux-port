@@ -1,0 +1,128 @@
+#!/usr/bin/env bash
+##############################################################################
+# OpenKH @APP_TITLE@ - Launcher nativo (Wayland-first com fallback XWayland)
+# -----------------------------------------------------
+# Executa o @APP_TITLE@ publicado nativamente para Linux.
+# Respeita OPENKH_BACKEND=auto|wayland|x11 (definido pelo ambiente ou --backend).
+# Em auto: tenta Wayland primeiro; se código 2, tenta X11/XWayland.
+# Em wayland ou x11 explícito: não faz fallback automático.
+# Logs gravados em $OPENKH_LOG_DIR (padrão: $OPENKH_PORT_DIR/logs).
+#
+# Uso: ./openkh-@APP_NAME@.sh [--smoke-test] [--backend auto|wayland|x11]
+##############################################################################
+
+set -uo pipefail
+
+DIR="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+
+# Diretório do port (a partir da localização do script)
+PORT_DIR="$(cd "$DIR/../.." && pwd)"
+export OPENKH_PORT_DIR="$PORT_DIR"
+
+# Diretório de logs: padrão $OPENKH_PORT_DIR/logs
+export OPENKH_LOG_DIR="${OPENKH_LOG_DIR:-$PORT_DIR/logs}"
+mkdir -p "$OPENKH_LOG_DIR"
+
+# Compatibilidade: symlink ~/.local/state/OpenKh -> $OPENKH_LOG_DIR se não existir
+if [[ ! -e "$HOME/.local/state/OpenKh" && ! -L "$HOME/.local/state/OpenKh" ]]; then
+  mkdir -p "$HOME/.local/state"
+  ln -s "$OPENKH_LOG_DIR" "$HOME/.local/state/OpenKh"
+fi
+
+# Arquivo de log desta sessão (stdout + stderr)
+LOG_FILE="$OPENKH_LOG_DIR/@APP_NAME@-$(date +%Y%m%d-%H%M%S).log"
+
+# Redirecionar stdout e stderr para o log, espelhando no terminal
+exec > >(tee -a "$LOG_FILE") 2>&1
+
+# Primeira linha: caminho do log
+echo "[openkh] log: $LOG_FILE"
+
+# Encontrar o binário principal em múltiplos locais (estrutura dist/ ou AppDir extraído)
+APP_BIN=""
+for candidate in \
+  "$DIR/app/@APP_BIN_NAME@" \
+  "$DIR/usr/bin/@APP_BIN_NAME@" \
+  "$DIR"/@APP_BIN_NAME@; do
+  if [[ -x "$candidate" ]]; then
+    APP_BIN="$candidate"
+    break
+  fi
+done
+
+if [[ -z "$APP_BIN" ]]; then
+  echo "ERRO: Binário não encontrado em $DIR/app ou $DIR/usr/bin" >&2
+  echo "Execute primeiro: make build && make publish APP=@APP_NAME@" >&2
+  exit 1
+fi
+
+export DOTNET_BUNDLE_EXTRACT_BASE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/openkh"
+
+# Pré-checagem de display: validar que o socket existe antes de lançar
+check_display() {
+  local backend="$1"
+  case "$backend" in
+    wayland)
+      local wd="${WAYLAND_DISPLAY:-wayland-1}"
+      local socket="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/$wd"
+      if [[ ! -e "$socket" ]]; then
+        echo "ERRO: Backend wayland solicitado, mas o socket não existe: $socket" >&2
+        echo "Certifique-se de que o WAYLAND_DISPLAY esteja correto e que uma sessão Wayland esteja ativa." >&2
+        return 2
+      fi
+      ;;
+    x11)
+      local disp="${DISPLAY:-:0}"
+      local num="${disp#:}"
+      num="${num%.*}"
+      local socket="/tmp/.X11-unix/X${num}"
+      if [[ ! -e "$socket" ]]; then
+        echo "ERRO: Backend x11 solicitado, mas o socket não existe: $socket" >&2
+        echo "Certifique-se de que o DISPLAY esteja correto e que um servidor X/XWayland esteja ativo." >&2
+        return 2
+      fi
+      ;;
+  esac
+  return 0
+}
+
+# Extrair --backend da linha de comando, se presente
+CLI_BACKEND=""
+for arg in "$@"; do
+  if [[ "$arg" == "--backend" ]]; then
+    CLI_BACKEND="auto" # valor será lido do próximo arg
+  elif [[ "$arg" == --backend=* ]]; then
+    CLI_BACKEND="${arg#--backend=}"
+  fi
+done
+
+# Determinar o backend efetivo: --backend > OPENKH_BACKEND > auto
+EFFECTIVE_BACKEND="${CLI_BACKEND:-${OPENKH_BACKEND:-auto}}"
+
+try_launch() {
+  local backend="$1"
+  shift
+  OPENKH_BACKEND="$backend" "$APP_BIN" "$@"
+  local code=$?
+  echo "Launcher: backend=$backend saiu com código $code" >&2
+  return $code
+}
+
+if [[ "$EFFECTIVE_BACKEND" == "wayland" || "$EFFECTIVE_BACKEND" == "x11" ]]; then
+  # Backend explícito: não faz fallback
+  check_display "$EFFECTIVE_BACKEND" || exit $?
+  try_launch "$EFFECTIVE_BACKEND" "$@"
+  exit $?
+fi
+
+# auto: tenta Wayland primeiro, cai para X11/XWayland se código 2
+if check_display wayland && try_launch wayland "$@"; then
+  exit 0
+fi
+if check_display x11 && try_launch x11 "$@"; then
+  exit 0
+fi
+
+echo "ERRO: Nenhum display disponível (Wayland ou X11/XWayland)." >&2
+echo "Certifique-se de estar em uma sessão gráfica (KDE Plasma, Sway, GNOME, etc.)." >&2
+exit 2

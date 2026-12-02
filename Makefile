@@ -119,6 +119,7 @@ ifndef APP
 	@exit 1
 endif
 	@dotnet publish src/OpenKh.Gui.$(APP)/OpenKh.Gui.$(APP).csproj -c Release -r linux-x64 --self-contained true -p:PublishSingleFile=false -p:DebugType=None -o dist/$(APP)/app/
+	@bash $(SCRIPTS_DIR)/generate-launcher.sh $(APP)
 
 appimage:
 ifndef APP

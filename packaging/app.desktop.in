@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=@APP_TITLE@
+GenericName=OpenKH @APP_TITLE@
+Comment=OpenKH native Linux tool (@APP_TITLE@)
+Exec=@APP_INSTALL_DIR@/openkh-@APP_NAME@.sh --backend auto
+Icon=@APP_INSTALL_DIR@/app/Assets/icon.png
+Terminal=false
+Type=Application
+Categories=Graphics;Utility;
+StartupNotify=true
+Path=@APP_INSTALL_DIR@
