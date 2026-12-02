@@ -117,6 +117,7 @@ internal static class Program
         catch (Exception ex)
         {
             StartupWatchdog.Dispose();
+            CrashHandler.WriteCrashLog(ex, "Main");
             Console.Error.WriteLine($"Backend {backend} falhou: {ex.Message}");
             return 2;
         }
