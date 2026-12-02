@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="689ec9aa-0b51-4689-b41c-91e9e843ba74" name="@stream 2026-11-30 16:04:09" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-30T16:04:09.8376323-03:00" queuing="2026-11-30T16:04:09.8376324-03:00" start="2026-11-30T16:04:08.8566197-03:00" finish="2026-11-30T16:04:09.8989991-03:00" />
+  <TestSettings name="default" id="287467d1-ab2d-44e5-bde4-7d785e9c5119">
+    <Deployment runDeploymentRoot="_stream_2026-11-30_16_04_09" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="630dca36-965b-484f-8ee9-e445e9cc3c56" testId="a3d69cb7-b109-9ca3-afb8-19848eba259b" testName="OpenKh.Gui.Tests.StringToBoolConverterTests.Convert_string_vazia_retorna_false" computerName="stream" duration="00:00:00.0007471" startTime="2026-11-30T16:04:09.7375042-03:00" endTime="2026-11-30T16:04:09.7375042-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="630dca36-965b-484f-8ee9-e445e9cc3c56" />
+    <UnitTestResult executionId="436483a2-e871-4c30-a27b-b372e506bfd5" testId="0113d702-3432-1556-9f8a-f8a13d8e6050" testName="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.ConvertBack_true_retorna_true" computerName="stream" duration="00:00:00.0079404" startTime="2026-11-30T16:04:09.6949254-03:00" endTime="2026-11-30T16:04:09.6949254-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="436483a2-e871-4c30-a27b-b372e506bfd5" />
+    <UnitTestResult executionId="53024617-6981-4671-9527-b9b1cbf21ed8" testId="f1a07cc9-7bf6-e243-5257-389bf3a107fe" testName="OpenKh.Gui.Tests.InverseBoolConverterTests.Convert_true_retorna_false" computerName="stream" duration="00:00:00.0001557" startTime="2026-11-30T16:04:09.7373508-03:00" endTime="2026-11-30T16:04:09.7373508-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="53024617-6981-4671-9527-b9b1cbf21ed8" />
+    <UnitTestResult executionId="3f5bb4e3-a1be-4edb-8275-a4aa0e1cff54" testId="8620b0db-e76e-9c7f-5fc6-3e14ec01d54f" testName="OpenKh.Gui.Tests.ClipboardServiceTests.GetTextAsync_retorna_nulo_quando_vazio" computerName="stream" duration="00:00:00.0002398" startTime="2026-11-30T16:04:09.7375225-03:00" endTime="2026-11-30T16:04:09.7375226-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3f5bb4e3-a1be-4edb-8275-a4aa0e1cff54" />
+    <UnitTestResult executionId="ca621021-d302-42ab-b5ec-6f7d632e056e" testId="c741b2e1-d14b-bd58-8fd9-72cd8637cc5f" testName="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.ConvertBack_false_retorna_false" computerName="stream" duration="00:00:00.0001815" startTime="2026-11-30T16:04:09.7373875-03:00" endTime="2026-11-30T16:04:09.7373875-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ca621021-d302-42ab-b5ec-6f7d632e056e" />
+    <UnitTestResult executionId="8cd4627a-6362-439c-9975-3c2622864f98" testId="fadf5709-c7e6-e4cf-1d10-171abd771889" testName="OpenKh.Gui.Tests.ClipboardServiceTests.GetTextAsync_retorna_texto_configurado" computerName="stream" duration="00:00:00.0004966" startTime="2026-11-30T16:04:09.7372733-03:00" endTime="2026-11-30T16:04:09.7372734-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8cd4627a-6362-439c-9975-3c2622864f98" />
+    <UnitTestResult executionId="f82dd3e3-1363-496d-9401-e5e51008d1f7" testId="465677f6-f914-7929-9920-0cb47622c81f" testName="OpenKh.Gui.Tests.DpdViewModelTests.SaveCommand_inicialmente_desabilitado" computerName="stream" duration="00:00:00.0004104" startTime="2026-11-30T16:04:09.7412466-03:00" endTime="2026-11-30T16:04:09.7412467-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f82dd3e3-1363-496d-9401-e5e51008d1f7" />
+    <UnitTestResult executionId="3ae6c151-0b6a-4320-ab48-2bc30bcef6be" testId="cb576ea8-91e0-474b-2825-a15338c8bcf5" testName="OpenKh.Gui.Tests.DpdViewModelTests.AboutCommand_chama_mensagem_de_info" computerName="stream" duration="00:00:00.0179995" startTime="2026-11-30T16:04:09.7404337-03:00" endTime="2026-11-30T16:04:09.7404338-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3ae6c151-0b6a-4320-ab48-2bc30bcef6be" />
+    <UnitTestResult executionId="5d5fc227-1599-4263-a346-6d91274258b7" testId="2dff43d8-2fd2-cd88-1e5b-58a1035c685b" testName="OpenKh.Gui.Tests.ClipboardServiceTests.SetTextAsync_armazena_texto" computerName="stream" duration="00:00:00.0047305" startTime="2026-11-30T16:04:09.6945165-03:00" endTime="2026-11-30T16:04:09.6945167-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5d5fc227-1599-4263-a346-6d91274258b7" />
+    <UnitTestResult executionId="9c8b5093-00b3-47d2-bebf-eb34dde477ea" testId="7692f887-cfeb-1198-b86f-1c67a02ece2d" testName="OpenKh.Gui.Tests.TexturesViewModelTests.AddRange_adiciona_texturas" computerName="stream" duration="00:00:00.0038511" startTime="2026-11-30T16:04:09.7403825-03:00" endTime="2026-11-30T16:04:09.7403826-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9c8b5093-00b3-47d2-bebf-eb34dde477ea" />
+    <UnitTestResult executionId="aeb33aa5-1d21-4b3c-b3ba-96e3b8fc33e9" testId="3f5396f7-b049-f2cc-2407-c3a5d40e9d07" testName="OpenKh.Gui.Tests.TexturesViewModelTests.Items_inicialmente_vazio" computerName="stream" duration="00:00:00.0077601" startTime="2026-11-30T16:04:09.6949155-03:00" endTime="2026-11-30T16:04:09.6949155-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aeb33aa5-1d21-4b3c-b3ba-96e3b8fc33e9" />
+    <UnitTestResult executionId="00b85a0c-7620-4167-a094-dd48e0f2ba85" testId="32343657-fa75-9f0e-8a3b-34d5d6777471" testName="OpenKh.Gui.Tests.StringToBoolConverterTests.Convert_string_nao_vazia_retorna_true" computerName="stream" duration="00:00:00.0075913" startTime="2026-11-30T16:04:09.6948740-03:00" endTime="2026-11-30T16:04:09.6948740-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="00b85a0c-7620-4167-a094-dd48e0f2ba85" />
+    <UnitTestResult executionId="9c3fe8d0-a639-4deb-a2eb-3d75f6f19cdb" testId="af9ea322-6a6a-f001-ed4a-a1b0fdde93db" testName="OpenKh.Gui.Tests.DpdViewModelTests.Open_com_arquivo_nulo_nao_preenche_texturas" computerName="stream" duration="00:00:00.0113310" startTime="2026-11-30T16:04:09.7401306-03:00" endTime="2026-11-30T16:04:09.7401307-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9c3fe8d0-a639-4deb-a2eb-3d75f6f19cdb" />
+    <UnitTestResult executionId="2d94740a-b04b-4c72-a214-3b537b3fc742" testId="a5945342-ed6d-d5b9-ee93-0bbabaf7a31f" testName="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.Convert_false_retorna_false" computerName="stream" duration="00:00:00.0001646" startTime="2026-11-30T16:04:09.7397568-03:00" endTime="2026-11-30T16:04:09.7397570-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2d94740a-b04b-4c72-a214-3b537b3fc742" />
+    <UnitTestResult executionId="7e026836-13b3-4ec3-b1be-7dad72851d58" testId="1852de4f-1747-f851-249d-cee10b497d55" testName="OpenKh.Gui.Tests.InverseBoolConverterTests.Convert_nulo_retorna_true" computerName="stream" duration="00:00:00.0003304" startTime="2026-11-30T16:04:09.7399763-03:00" endTime="2026-11-30T16:04:09.7399764-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e026836-13b3-4ec3-b1be-7dad72851d58" />
+    <UnitTestResult executionId="67c7da8c-02e3-4238-aa10-0d784d0e141d" testId="49b14555-e0fe-3d25-a423-349b4f7a5071" testName="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.Convert_nulo_retorna_false" computerName="stream" duration="00:00:00.0000840" startTime="2026-11-30T16:04:09.7399573-03:00" endTime="2026-11-30T16:04:09.7399574-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67c7da8c-02e3-4238-aa10-0d784d0e141d" />
+    <UnitTestResult executionId="660b6b8a-942d-480d-986a-92a454efecf2" testId="0bce3c82-70df-794d-8e59-bb08cef2ee82" testName="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.Convert_true_retorna_true" computerName="stream" duration="00:00:00.0003423" startTime="2026-11-30T16:04:09.7369794-03:00" endTime="2026-11-30T16:04:09.7369795-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="660b6b8a-942d-480d-986a-92a454efecf2" />
+    <UnitTestResult executionId="609788ac-4cef-4d02-b2f8-d5fc3b8f7366" testId="b846caec-5e36-aca4-3315-a7e307559508" testName="OpenKh.Gui.Tests.StringToBoolConverterTests.Convert_nulo_retorna_false" computerName="stream" duration="00:00:00.0002524" startTime="2026-11-30T16:04:09.7400586-03:00" endTime="2026-11-30T16:04:09.7400587-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="609788ac-4cef-4d02-b2f8-d5fc3b8f7366" />
+    <UnitTestResult executionId="44617c62-3d47-4cb7-ae28-43e3aa54b4fc" testId="c310d64c-a336-95e9-a909-169f99cb6440" testName="OpenKh.Gui.Tests.InverseBoolConverterTests.ConvertBack_true_retorna_false" computerName="stream" duration="00:00:00.0001979" startTime="2026-11-30T16:04:09.7400958-03:00" endTime="2026-11-30T16:04:09.7400959-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="44617c62-3d47-4cb7-ae28-43e3aa54b4fc" />
+    <UnitTestResult executionId="e06bd7c0-9a81-48c3-8d5f-216254ff4502" testId="3ea126eb-4411-5ef7-c622-286c4c885001" testName="OpenKh.Gui.Tests.TexturesViewModelTests.Clear_remove_todas_as_texturas" computerName="stream" duration="00:00:00.0046438" startTime="2026-11-30T16:04:09.7402695-03:00" endTime="2026-11-30T16:04:09.7402695-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e06bd7c0-9a81-48c3-8d5f-216254ff4502" />
+    <UnitTestResult executionId="790313ab-080d-479d-aead-37e1f1b7e76c" testId="b470632d-d9c1-8d01-cdd1-428a9a4b3cb8" testName="OpenKh.Gui.Tests.DpdViewModelTests.Construtor_inicializa_textos_e_comandos" computerName="stream" duration="00:00:00.0003544" startTime="2026-11-30T16:04:09.7411721-03:00" endTime="2026-11-30T16:04:09.7411722-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="790313ab-080d-479d-aead-37e1f1b7e76c" />
+    <UnitTestResult executionId="29db39ee-345c-494b-9b9e-91a4a3ff346c" testId="30741048-9ed0-3e2c-38a0-323404cfe311" testName="OpenKh.Gui.Tests.InverseBoolConverterTests.ConvertBack_false_retorna_true" computerName="stream" duration="00:00:00.0003740" startTime="2026-11-30T16:04:09.7370251-03:00" endTime="2026-11-30T16:04:09.7370251-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="29db39ee-345c-494b-9b9e-91a4a3ff346c" />
+    <UnitTestResult executionId="b85f93bf-a6ea-441a-88a2-65cfae785ee9" testId="dd3db150-c1e5-3b54-875a-f299654234ec" testName="OpenKh.Gui.Tests.UnitTest1.Test1" computerName="stream" duration="00:00:00.0048162" startTime="2026-11-30T16:04:09.6948874-03:00" endTime="2026-11-30T16:04:09.6948874-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b85f93bf-a6ea-441a-88a2-65cfae785ee9" />
+    <UnitTestResult executionId="ce382de0-781c-463a-ac8b-c66dee5b648f" testId="821af7a8-459b-0a30-19b3-9696721b78b8" testName="OpenKh.Gui.Tests.InverseBoolConverterTests.Convert_false_retorna_true" computerName="stream" duration="00:00:00.0082127" startTime="2026-11-30T16:04:09.6879070-03:00" endTime="2026-11-30T16:04:09.6880665-03:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ce382de0-781c-463a-ac8b-c66dee5b648f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="OpenKh.Gui.Tests.InverseBoolConverterTests.Convert_false_retorna_true" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="821af7a8-459b-0a30-19b3-9696721b78b8">
+      <Execution id="ce382de0-781c-463a-ac8b-c66dee5b648f" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.InverseBoolConverterTests" name="Convert_false_retorna_true" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.ConvertBack_true_retorna_true" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="0113d702-3432-1556-9f8a-f8a13d8e6050">
+      <Execution id="436483a2-e871-4c30-a27b-b372e506bfd5" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests" name="ConvertBack_true_retorna_true" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.DpdViewModelTests.SaveCommand_inicialmente_desabilitado" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="465677f6-f914-7929-9920-0cb47622c81f">
+      <Execution id="f82dd3e3-1363-496d-9401-e5e51008d1f7" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.DpdViewModelTests" name="SaveCommand_inicialmente_desabilitado" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.UnitTest1.Test1" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="dd3db150-c1e5-3b54-875a-f299654234ec">
+      <Execution id="b85f93bf-a6ea-441a-88a2-65cfae785ee9" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.UnitTest1" name="Test1" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.TexturesViewModelTests.Clear_remove_todas_as_texturas" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="3ea126eb-4411-5ef7-c622-286c4c885001">
+      <Execution id="e06bd7c0-9a81-48c3-8d5f-216254ff4502" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.TexturesViewModelTests" name="Clear_remove_todas_as_texturas" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.InverseBoolConverterTests.Convert_true_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="f1a07cc9-7bf6-e243-5257-389bf3a107fe">
+      <Execution id="53024617-6981-4671-9527-b9b1cbf21ed8" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.InverseBoolConverterTests" name="Convert_true_retorna_false" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.ClipboardServiceTests.GetTextAsync_retorna_texto_configurado" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="fadf5709-c7e6-e4cf-1d10-171abd771889">
+      <Execution id="8cd4627a-6362-439c-9975-3c2622864f98" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.ClipboardServiceTests" name="GetTextAsync_retorna_texto_configurado" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.InverseBoolConverterTests.ConvertBack_true_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="c310d64c-a336-95e9-a909-169f99cb6440">
+      <Execution id="44617c62-3d47-4cb7-ae28-43e3aa54b4fc" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.InverseBoolConverterTests" name="ConvertBack_true_retorna_false" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.ClipboardServiceTests.GetTextAsync_retorna_nulo_quando_vazio" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="8620b0db-e76e-9c7f-5fc6-3e14ec01d54f">
+      <Execution id="3f5bb4e3-a1be-4edb-8275-a4aa0e1cff54" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.ClipboardServiceTests" name="GetTextAsync_retorna_nulo_quando_vazio" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.DpdViewModelTests.Construtor_inicializa_textos_e_comandos" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="b470632d-d9c1-8d01-cdd1-428a9a4b3cb8">
+      <Execution id="790313ab-080d-479d-aead-37e1f1b7e76c" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.DpdViewModelTests" name="Construtor_inicializa_textos_e_comandos" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.StringToBoolConverterTests.Convert_string_nao_vazia_retorna_true" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="32343657-fa75-9f0e-8a3b-34d5d6777471">
+      <Execution id="00b85a0c-7620-4167-a094-dd48e0f2ba85" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.StringToBoolConverterTests" name="Convert_string_nao_vazia_retorna_true" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.Convert_false_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="a5945342-ed6d-d5b9-ee93-0bbabaf7a31f">
+      <Execution id="2d94740a-b04b-4c72-a214-3b537b3fc742" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests" name="Convert_false_retorna_false" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.InverseBoolConverterTests.Convert_nulo_retorna_true" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="1852de4f-1747-f851-249d-cee10b497d55">
+      <Execution id="7e026836-13b3-4ec3-b1be-7dad72851d58" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.InverseBoolConverterTests" name="Convert_nulo_retorna_true" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.ClipboardServiceTests.SetTextAsync_armazena_texto" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="2dff43d8-2fd2-cd88-1e5b-58a1035c685b">
+      <Execution id="5d5fc227-1599-4263-a346-6d91274258b7" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.ClipboardServiceTests" name="SetTextAsync_armazena_texto" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.ConvertBack_false_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="c741b2e1-d14b-bd58-8fd9-72cd8637cc5f">
+      <Execution id="ca621021-d302-42ab-b5ec-6f7d632e056e" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests" name="ConvertBack_false_retorna_false" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.TexturesViewModelTests.AddRange_adiciona_texturas" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="7692f887-cfeb-1198-b86f-1c67a02ece2d">
+      <Execution id="9c8b5093-00b3-47d2-bebf-eb34dde477ea" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.TexturesViewModelTests" name="AddRange_adiciona_texturas" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.Convert_nulo_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="49b14555-e0fe-3d25-a423-349b4f7a5071">
+      <Execution id="67c7da8c-02e3-4238-aa10-0d784d0e141d" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests" name="Convert_nulo_retorna_false" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.StringToBoolConverterTests.Convert_string_vazia_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="a3d69cb7-b109-9ca3-afb8-19848eba259b">
+      <Execution id="630dca36-965b-484f-8ee9-e445e9cc3c56" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.StringToBoolConverterTests" name="Convert_string_vazia_retorna_false" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.DpdViewModelTests.AboutCommand_chama_mensagem_de_info" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="cb576ea8-91e0-474b-2825-a15338c8bcf5">
+      <Execution id="3ae6c151-0b6a-4320-ab48-2bc30bcef6be" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.DpdViewModelTests" name="AboutCommand_chama_mensagem_de_info" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests.Convert_true_retorna_true" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="0bce3c82-70df-794d-8e59-bb08cef2ee82">
+      <Execution id="660b6b8a-942d-480d-986a-92a454efecf2" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.BoolToIsVisibleConverterTests" name="Convert_true_retorna_true" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.InverseBoolConverterTests.ConvertBack_false_retorna_true" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="30741048-9ed0-3e2c-38a0-323404cfe311">
+      <Execution id="29db39ee-345c-494b-9b9e-91a4a3ff346c" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.InverseBoolConverterTests" name="ConvertBack_false_retorna_true" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.DpdViewModelTests.Open_com_arquivo_nulo_nao_preenche_texturas" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="af9ea322-6a6a-f001-ed4a-a1b0fdde93db">
+      <Execution id="9c3fe8d0-a639-4deb-a2eb-3d75f6f19cdb" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.DpdViewModelTests" name="Open_com_arquivo_nulo_nao_preenche_texturas" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.TexturesViewModelTests.Items_inicialmente_vazio" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="3f5396f7-b049-f2cc-2407-c3a5d40e9d07">
+      <Execution id="aeb33aa5-1d21-4b3c-b3ba-96e3b8fc33e9" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.TexturesViewModelTests" name="Items_inicialmente_vazio" />
+    </UnitTest>
+    <UnitTest name="OpenKh.Gui.Tests.StringToBoolConverterTests.Convert_nulo_retorna_false" storage="/run/media/system/consoles/games/archipelago/openkh/port/tests/openkh.gui.tests/bin/release/net8.0/openkh.gui.tests.dll" id="b846caec-5e36-aca4-3315-a7e307559508">
+      <Execution id="609788ac-4cef-4d02-b2f8-d5fc3b8f7366" />
+      <TestMethod codeBase="/run/media/system/consoles/games/archipelago/openkh/port/tests/OpenKh.Gui.Tests/bin/Release/net8.0/OpenKh.Gui.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="OpenKh.Gui.Tests.StringToBoolConverterTests" name="Convert_nulo_retorna_false" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a3d69cb7-b109-9ca3-afb8-19848eba259b" executionId="630dca36-965b-484f-8ee9-e445e9cc3c56" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0113d702-3432-1556-9f8a-f8a13d8e6050" executionId="436483a2-e871-4c30-a27b-b372e506bfd5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1a07cc9-7bf6-e243-5257-389bf3a107fe" executionId="53024617-6981-4671-9527-b9b1cbf21ed8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8620b0db-e76e-9c7f-5fc6-3e14ec01d54f" executionId="3f5bb4e3-a1be-4edb-8275-a4aa0e1cff54" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c741b2e1-d14b-bd58-8fd9-72cd8637cc5f" executionId="ca621021-d302-42ab-b5ec-6f7d632e056e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fadf5709-c7e6-e4cf-1d10-171abd771889" executionId="8cd4627a-6362-439c-9975-3c2622864f98" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="465677f6-f914-7929-9920-0cb47622c81f" executionId="f82dd3e3-1363-496d-9401-e5e51008d1f7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="cb576ea8-91e0-474b-2825-a15338c8bcf5" executionId="3ae6c151-0b6a-4320-ab48-2bc30bcef6be" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2dff43d8-2fd2-cd88-1e5b-58a1035c685b" executionId="5d5fc227-1599-4263-a346-6d91274258b7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7692f887-cfeb-1198-b86f-1c67a02ece2d" executionId="9c8b5093-00b3-47d2-bebf-eb34dde477ea" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3f5396f7-b049-f2cc-2407-c3a5d40e9d07" executionId="aeb33aa5-1d21-4b3c-b3ba-96e3b8fc33e9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="32343657-fa75-9f0e-8a3b-34d5d6777471" executionId="00b85a0c-7620-4167-a094-dd48e0f2ba85" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="af9ea322-6a6a-f001-ed4a-a1b0fdde93db" executionId="9c3fe8d0-a639-4deb-a2eb-3d75f6f19cdb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a5945342-ed6d-d5b9-ee93-0bbabaf7a31f" executionId="2d94740a-b04b-4c72-a214-3b537b3fc742" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1852de4f-1747-f851-249d-cee10b497d55" executionId="7e026836-13b3-4ec3-b1be-7dad72851d58" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49b14555-e0fe-3d25-a423-349b4f7a5071" executionId="67c7da8c-02e3-4238-aa10-0d784d0e141d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0bce3c82-70df-794d-8e59-bb08cef2ee82" executionId="660b6b8a-942d-480d-986a-92a454efecf2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b846caec-5e36-aca4-3315-a7e307559508" executionId="609788ac-4cef-4d02-b2f8-d5fc3b8f7366" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c310d64c-a336-95e9-a909-169f99cb6440" executionId="44617c62-3d47-4cb7-ae28-43e3aa54b4fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ea126eb-4411-5ef7-c622-286c4c885001" executionId="e06bd7c0-9a81-48c3-8d5f-216254ff4502" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b470632d-d9c1-8d01-cdd1-428a9a4b3cb8" executionId="790313ab-080d-479d-aead-37e1f1b7e76c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="30741048-9ed0-3e2c-38a0-323404cfe311" executionId="29db39ee-345c-494b-9b9e-91a4a3ff346c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="dd3db150-c1e5-3b54-875a-f299654234ec" executionId="b85f93bf-a6ea-441a-88a2-65cfae785ee9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="821af7a8-459b-0a30-19b3-9696721b78b8" executionId="ce382de0-781c-463a-ac8b-c66dee5b648f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Resultados que não estão em uma lista" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Todos os resultados carregados" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="24" executed="24" passed="24" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.5.3.1+6b60a9e56a (64-bit .NET 8.0.22)
+[xUnit.net 00:00:00.11]   Discovering: OpenKh.Gui.Tests
+[xUnit.net 00:00:00.16]   Discovered:  OpenKh.Gui.Tests
+[xUnit.net 00:00:00.17]   Starting:    OpenKh.Gui.Tests
+[xUnit.net 00:00:00.30]   Finished:    OpenKh.Gui.Tests
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        dotnet: ['8.0.x', '10.0.x']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Setup .NET ${{ matrix.dotnet }}
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ matrix.dotnet }}
+
+      - name: Verificar GUIs sem WPF/Wine (L0)
+        run: |
+          bash scripts/check-wayland.sh
+
+      - name: Build projetos do port
+        run: |
+          dotnet build src/OpenKh.Gui.DpdViewer/OpenKh.Gui.DpdViewer.csproj -c Release
+          dotnet build src/OpenKh.Gui.Launcher/OpenKh.Gui.Launcher.csproj -c Release
+
+      - name: Testes L1 e L3 (headless, Avalonia.Headless)
+        run: |
+          dotnet test tests/ -c Release --no-build
+
+      - name: Verificar que não há binários committados
+        run: |
+          if ls dist/*.AppImage 2>/dev/null | grep -q .; then
+            echo "ERRO: AppImage encontrado no repositório" >&2
+            exit 1
+          fi
+          if ls dotnet-sdk-* 2>/dev/null | grep -q .; then
+            echo "ERRO: .NET SDK encontrado no repositório" >&2
+            exit 1
+          fi
+
+  notes:
+    runs-on: ubuntu-latest
+    needs: build-and-test
+    steps:
+      - run: echo "L4 e L5 não rodam no CI (precisam de sessão gráfica real). Veja GUI_PORT_STATUS.md para status."

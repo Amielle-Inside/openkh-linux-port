@@ -1,0 +1,18 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="400" d:DesignHeight="200"
+        x:Class="OpenKh.Gui.DpdViewer.Services.MessageDialog"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="CenterOwner"
+        ShowInTaskbar="False">
+
+  <Grid Margin="20" RowDefinitions="Auto,*,Auto" ColumnDefinitions="Auto,*">
+    <TextBlock x:Name="IconText" Grid.Row="0" Grid.Column="0" FontSize="24" Margin="0 0 10 0" VerticalAlignment="Center" />
+    <TextBlock x:Name="MessageText" Grid.Row="0" Grid.Column="1" TextWrapping="Wrap" VerticalAlignment="Center" />
+
+    <StackPanel x:Name="ButtonPanel" Grid.Row="2" Grid.ColumnSpan="2" HorizontalAlignment="Right" Orientation="Horizontal" Margin="0 10 0 0" Spacing="10" />
+  </Grid>
+
+</Window>

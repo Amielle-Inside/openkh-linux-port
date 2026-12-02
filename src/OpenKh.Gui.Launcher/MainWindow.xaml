@@ -1,0 +1,154 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:OpenKh.Gui.Launcher.ViewModels;assembly=OpenKh.Gui.Launcher"
+        mc:Ignorable="d" d:DesignWidth="920" d:DesignHeight="620"
+        x:Class="OpenKh.Gui.Launcher.MainWindow"
+        x:DataType="vm:LauncherViewModel"
+        Title="OpenKH Launcher"
+        Width="920" Height="620"
+        MinWidth="760" MinHeight="520"
+        WindowStartupLocation="CenterScreen">
+
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Border Grid.Row="0" Padding="24,16" Background="#111B29" BorderBrush="#26354A" BorderThickness="0,0,0,1">
+      <TextBlock Text="OpenKH Launcher" FontSize="20" FontWeight="SemiBold" Foreground="#F5F7FB" VerticalAlignment="Center" />
+    </Border>
+
+    <!-- Conteúdo principal -->
+    <Grid Grid.Row="1" Margin="24,20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="20" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <StackPanel Grid.Row="0">
+        <TextBlock Text="O que você quer fazer?" FontSize="26" FontWeight="SemiBold" Foreground="#F5F7FB" />
+        <TextBlock Margin="0,8,0,0" Text="Escolha o Mods Manager para jogar com mods, ou navegue pelas ferramentas de criação." Foreground="#AAB5C6" FontSize="14" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <!-- Card: Mods Manager (destaque) -->
+      <Grid Grid.Row="2">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="16" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0" Padding="24" Background="#172131" BorderBrush="#3978E6" BorderThickness="1" CornerRadius="10">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+              <Border HorizontalAlignment="Left" Padding="8,3" Background="#193C73" CornerRadius="8">
+                <TextBlock Text="RECOMENDADO" Foreground="#9EC5FF" FontSize="9" FontWeight="Bold" />
+              </Border>
+              <TextBlock Margin="0,16,0,0" Text="Mods Manager" FontSize="22" FontWeight="SemiBold" Foreground="#F5F7FB" />
+              <TextBlock Margin="0,10,0,0" Text="Instalar, ativar, atualizar e lançar mods do Kingdom Hearts via Mods Manager." Foreground="#AAB5C6" FontSize="13" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Margin="0,16,0,0">
+              <Button Content="Abrir Mods Manager" Command="{Binding OpenAppCommand}" CommandParameter="{Binding FeaturedApp}" HorizontalAlignment="Left" Padding="16,8" Background="#3978E6" BorderThickness="0" CornerRadius="6" FontWeight="SemiBold" Foreground="White" IsEnabled="{Binding FeaturedApp.IsReady}" />
+              <TextBlock Margin="0,8,0,0" Text="Não portado ainda" FontSize="11" Foreground="#FF5252" />
+            </StackPanel>
+          </Grid>
+        </Border>
+
+        <!-- Card: Ferramentas -->
+        <Border Grid.Column="2" Padding="24" Background="#172131" BorderBrush="#2A3850" BorderThickness="1" CornerRadius="10">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto" />
+              <RowDefinition Height="*" />
+              <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+            <StackPanel>
+              <Border HorizontalAlignment="Left" Padding="8,3" Background="#342D59" CornerRadius="8">
+                <TextBlock Text="FERRAMENTAS DE CRIAÇÃO" Foreground="#C8B8FF" FontSize="9" FontWeight="Bold" />
+              </Border>
+              <TextBlock Margin="0,16,0,0" Text="Criar e inspecionar mods" FontSize="22" FontWeight="SemiBold" Foreground="#F5F7FB" />
+              <TextBlock Margin="0,10,0,0" Text="Navegue pelos editores e utilitários do OpenKH." Foreground="#AAB5C6" FontSize="13" TextWrapping="Wrap" />
+            </StackPanel>
+            <StackPanel Grid.Row="2" Margin="0,16,0,0">
+              <Button Content="Navegar Ferramentas" HorizontalAlignment="Left" Padding="16,8" Background="#27364D" BorderBrush="#3D506E" BorderThickness="1" CornerRadius="6" FontWeight="SemiBold" Foreground="White" />
+              <TextBlock Margin="0,8,0,0" Text="{Binding ToolCount}" FontSize="11" Foreground="#AAB5C6" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- Painel de ferramentas (lista simples) -->
+      <Grid Grid.Row="2" x:Name="ToolsPanel" IsVisible="False">
+        <Grid.RowDefinitions>
+          <RowDefinition Height="Auto" />
+          <RowDefinition Height="14" />
+          <RowDefinition Height="*" />
+          <RowDefinition Height="14" />
+          <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0">
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+          </Grid.ColumnDefinitions>
+          <Button Grid.Column="0" Content="← Voltar" Command="{Binding ShowHomeCommand}" Padding="12,6" Background="#27364D" BorderBrush="#3D506E" BorderThickness="1" CornerRadius="6" Foreground="White" />
+          <StackPanel Grid.Column="2" VerticalAlignment="Center">
+            <TextBlock Text="Ferramentas de Criação" FontSize="24" FontWeight="SemiBold" Foreground="#F5F7FB" />
+            <TextBlock Text="Utilitários especializados para criar e inspecionar conteúdo do jogo." Foreground="#AAB5C6" FontSize="13" />
+          </StackPanel>
+        </Grid>
+
+        <ListBox Grid.Row="2" ItemsSource="{Binding Apps}" Background="Transparent" BorderThickness="0" Padding="8">
+          <ListBox.ItemTemplate>
+            <DataTemplate>
+              <Border Padding="12,10" Background="#182435" CornerRadius="6" Margin="0,0,0,6">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <TextBlock Grid.Column="0" Text="{Binding Name}" Foreground="#F5F7FB" FontSize="14" FontWeight="SemiBold" />
+                  <TextBlock Grid.Column="1" Text="{Binding Description}" Foreground="#AAB5C6" FontSize="12" TextTrimming="CharacterEllipsis" Margin="20,0,0,0" />
+                  <Button Grid.Column="2" Content="Abrir" Command="{Binding $parent[ListBox].DataContext.OpenAppCommand}" CommandParameter="{Binding}" Padding="10,6" Background="#3978E6" BorderThickness="0" CornerRadius="4" Foreground="White" FontSize="11" IsEnabled="{Binding IsReady}" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+
+        <TextBlock Grid.Row="4" Text="{Binding StatusText}" Foreground="#AAB5C6" FontSize="12" />
+      </Grid>
+    </Grid>
+
+    <!-- Rodapé -->
+    <Border Grid.Row="2" Padding="24,12" Background="#0A101A" BorderBrush="#26354A" BorderThickness="0,1,0,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="OpenKH Launcher" Foreground="#718099" FontSize="11" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Text="v25.02.10.0-local" Foreground="#718099" FontSize="11" VerticalAlignment="Center" Margin="0,0,16,0" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Documentação" Command="{Binding OpenDocumentationCommand}" Padding="0" Margin="0,0,16,0" Background="Transparent" BorderThickness="0" Foreground="#8FB9F8" FontSize="11" Cursor="Hand" />
+          <Button Content="Sair" Command="{Binding ExitCommand}" Padding="0" Margin="0,0,0,0" Background="Transparent" BorderThickness="0" Foreground="#718099" FontSize="11" Cursor="Hand" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>

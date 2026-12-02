@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OpenKh.Gui.DpdViewer</RootNamespace>
+    <AssemblyName>OpenKh.Gui.DpdViewer</AssemblyName>
+    <AssemblyTitle>DPD Viewer</AssemblyTitle>
+    <Product>DPD Viewer - OpenKH (Linux Native)</Product>
+    <AssemblyVersion>25.02.10.0</AssemblyVersion>
+    <FileVersion>25.02.10.0</FileVersion>
+    <Version>25.02.10.0-local</Version>
+    <InformationalVersion>25.02.10.0-local</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Wayland" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../OpenKh.Gui.Shared/OpenKh.Gui.Shared.csproj" />
+    <ProjectReference Include="../../openkh-source/OpenKh.Kh2/OpenKh.Kh2.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="Views\**" />
+    <AvaloniaResource Include="*.xaml" />
+  </ItemGroup>
+
+</Project>

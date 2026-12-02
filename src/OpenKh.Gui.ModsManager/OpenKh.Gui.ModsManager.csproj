@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>OpenKh.Gui.ModsManager</RootNamespace>
+    <AssemblyName>OpenKh.Gui.ModsManager</AssemblyName>
+    <AssemblyTitle>Mods Manager</AssemblyTitle>
+    <Product>Mods Manager - OpenKH (Linux Native)</Product>
+    <AssemblyVersion>25.02.10.0</AssemblyVersion>
+    <FileVersion>25.02.10.0</FileVersion>
+    <Version>25.02.10.0-local</Version>
+    <InformationalVersion>25.02.10.0-local</InformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Wayland" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="CommunityToolkit.Mvvm" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../OpenKh.Gui.Shared/OpenKh.Gui.Shared.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <AvaloniaResource Include="Views\**" />
+    <AvaloniaResource Include="*.xaml" />
+  </ItemGroup>
+
+</Project>

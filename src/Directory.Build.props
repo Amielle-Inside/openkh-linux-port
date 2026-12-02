@@ -1,0 +1,19 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <WarningsAsErrors>CA1416</WarningsAsErrors>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <RootNamespace>OpenKh.Gui</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(AvaloniaUseCompiledBindingsByDefault)' == 'true'">
+    <GlobalUsing Include="Avalonia" />
+    <GlobalUsing Include="Avalonia.Controls" />
+    <GlobalUsing Include="Avalonia.Markup.Xaml" />
+    <GlobalUsing Include="CommunityToolkit.Mvvm.ComponentModel" />
+    <GlobalUsing Include="CommunityToolkit.Mvvm.Input" />
+  </ItemGroup>
+</Project>

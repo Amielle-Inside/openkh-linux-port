@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Avalonia - todas na mesma versão para evitar divergências -->
+    <PackageVersion Include="Avalonia" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Desktop" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Wayland" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Themes.Fluent" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Controls.DataGrid" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Xaml.Behaviors" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Headless" Version="12.2.0" />
+    <PackageVersion Include="Avalonia.Headless.XUnit" Version="12.2.0" />
+
+    <!-- MVVM -->
+    <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+
+    <!-- Utilitários -->
+    <PackageVersion Include="System.Reactive" Version="6.0.0" />
+    <PackageVersion Include="YamlDotNet" Version="13.7.1" />
+    <PackageVersion Include="NPOI" Version="2.6.2" />
+    <PackageVersion Include="LibGit2Sharp" Version="0.27.2" />
+    <PackageVersion Include="Octokit" Version="6.0.0" />
+    <PackageVersion Include="Newtonsoft.Json" Version="13.0.3" />
+    <PackageVersion Include="SkiaSharp" Version="2.88.8" />
+  </ItemGroup>
+</Project>

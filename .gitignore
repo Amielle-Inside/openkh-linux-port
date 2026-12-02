@@ -1,0 +1,73 @@
+##############################################################################
+# OpenKH Linux Native Port - .gitignore
+# -----------------------------------------------------
+# Nunca commitar: binários, SDKs, AppImages, logs, segredos, arquivos do jogo.
+
+# Build outputs
+bin/
+obj/
+dist/
+*.AppImage
+*.appimage
+
+# .NET SDKs (baixados na primeira run, não versionados)
+dotnet-sdk-*/
+*.runtimeconfig.json
+*.deps.json
+*.dll
+*.exe
+*.pdb
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs e relatórios de teste (contêm caminhos de usuário e PIDs)
+logs/
+test-results/*.log
+test-results/*.png
+test-results/session-*.png
+*.dmp
+core*
+coredump*
+
+# Segredos
+.env
+*.env
+credentials/
+**/secrets.*
+
+# Cache
+.nuget/
+*.cache
+
+# Jogos e assets (nunca versionar arquivos do Kingdom Hearts)
+*.hed
+*.pkg
+*.iso
+*.bin
+*.img
+roms/
+isos/
+assets/game/
+
+# Steam e dados pessoais
+**/libraryfolders.vdf
+**/Steam/
+**/steamapps/
+
+# Local state
+~/.local/state/OpenKh
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temporary
+*.tmp
+*.temp
+~$*

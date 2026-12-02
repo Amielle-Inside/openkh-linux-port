@@ -1,0 +1,75 @@
+name: Docs Lint
+
+on:
+  push:
+    branches: [main]
+    paths: ['docs/**', '*.md', '.github/workflows/docs-lint.yml']
+  pull_request:
+    branches: [main]
+    paths: ['docs/**', '*.md', '.github/workflows/docs-lint.yml']
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verificar palavras proibidas
+        run: |
+          FORBIDDEN=(
+            "via Wine"
+            "Wayland-only"
+            "unset DISPLAY"
+            "UseReactiveUI"
+            "(ver log)"
+            "único app GUI portado"
+            "1 app pronto"
+          )
+          FOUND=0
+          for word in "${FORBIDDEN[@]}"; do
+            if grep -ri "$word" docs/ *.md 2>/dev/null | grep -v node_modules; then
+              echo "AVISO: Palavra proibida encontrada: '$word'"
+              FOUND=1
+            fi
+          done
+          if [[ $FOUND -eq 1 ]]; then
+            echo "ERRO: Documentos contêm palavras proibidas" >&2
+            exit 1
+          fi
+          echo "Nenhuma palavra proibida encontrada."
+
+      - name: Verificar links quebrados
+        run: |
+          if command -v markdown-link-check >/dev/null 2>&1; then
+            markdown-link-check *.md docs/**/*.md 2>/dev/null || true
+          else
+            echo "markdown-link-check não instalado, pulando verificação de links"
+          fi
+
+      - name: Verificar manifesto coerente
+        run: |
+          if [[ -f docs/manifest/MANIFESTO_*.md ]]; then
+            echo "Manifesto encontrado em docs/manifest/"
+          else
+            echo "AVISO: Nenhum manifesto encontrado em docs/manifest/"
+          fi
+
+      - name: Varredura de segredos
+        run: |
+          SECRET_PATTERNS=(
+            "ghp_[A-Za-z0-9]{36}"
+            "github_pat_[A-Za-z0-9_]{36,252}"
+            "-----BEGIN [A-Z ]*-----"
+            "Authorization: Bearer"
+          )
+          FOUND=0
+          for pattern in "${SECRET_PATTERNS[@]}"; do
+            if grep -riE "$pattern" docs/ *.md scripts/ src/ 2>/dev/null | grep -v node_modules; then
+              echo "ERRO: Segredo potencial encontrado (padrão: $pattern)" >&2
+              FOUND=1
+            fi
+          done
+          if [[ $FOUND -eq 1 ]]; then
+            exit 1
+          fi
+          echo "Nenhum segredo potencial encontrado."

@@ -1,0 +1,14 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:shared="clr-namespace:OpenKh.Gui.Shared;assembly=OpenKh.Gui.Shared"
+             x:Class="OpenKh.Gui.DpdViewer.App">
+
+  <Application.Styles>
+    <FluentTheme />
+  </Application.Styles>
+
+  <Application.DataTemplates>
+    <!-- View location será resolvido por ViewLocator -->
+  </Application.DataTemplates>
+
+</Application>

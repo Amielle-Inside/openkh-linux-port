@@ -1,0 +1,20 @@
+OpenKH Linux Native Port
+========================
+
+Projeto não oficial e não afiliado ao OpenKH, Square Enix ou Disney.
+Não contém nem distribui arquivos do jogo Kingdom Hearts.
+Kingdom Hearts é marca registrada de seus respectivos titulares.
+
+Este port migra as GUIs do OpenKH do WPF (Windows) para Avalonia UI (Linux nativo),
+com suporte a Wayland nativo e fallback XWayland, sem Wine e sem net8.0-windows.
+
+Dependências e créditos:
+- OpenKH (https://github.com/OpenKH/OpenKh) — código upstream original, licença Apache-2.0
+- PR #1288 do upstream (OpenKh.Tools.ModManager, Avalonia) — referência para o Caminho A do ModsManager
+- Avalonia UI (https://github.com/AvaloniaUI/Avalonia) — framework GUI, licença MIT
+- .NET (https://dotnet.microsoft.com) — runtime, licença MIT
+
+Parte deste código e documentação foi gerada com apoio de agente de IA
+e revisada pela mantenedora do projeto.
+
+Licença: Apache-2.0 (veja LICENSE)

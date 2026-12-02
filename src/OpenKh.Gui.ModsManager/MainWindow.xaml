@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:OpenKh.Gui.ModsManager.ViewModels;assembly=OpenKh.Gui.ModsManager"
+        xmlns:converters="clr-namespace:OpenKh.Gui.ModsManager.Converters;assembly=OpenKh.Gui.ModsManager"
+        mc:Ignorable="d" d:DesignWidth="900" d:DesignHeight="600"
+        x:Class="OpenKh.Gui.ModsManager.MainWindow"
+        x:DataType="vm:ModsManagerViewModel"
+        Title="Mods Manager - OpenKH (Linux Native)"
+        Width="900" Height="600"
+        MinWidth="700" MinHeight="500"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.Resources>
+    <converters:BoolToToggleTextConverter x:Key="BoolToToggleTextConverter" />
+  </Window.Resources>
+  <Grid>
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto" />
+      <RowDefinition Height="*" />
+      <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+
+    <!-- Header -->
+    <Border Grid.Row="0" Padding="24,16" Background="#111B29" BorderBrush="#26354A" BorderThickness="0,0,0,1">
+      <TextBlock Text="Mods Manager - OpenKH" FontSize="20" FontWeight="SemiBold" Foreground="#F5F7FB" VerticalAlignment="Center" />
+    </Border>
+
+    <!-- Conteúdo principal -->
+    <Grid Grid.Row="1" Margin="24,20">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="20" />
+        <RowDefinition Height="*" />
+      </Grid.RowDefinitions>
+
+      <StackPanel Grid.Row="0">
+        <TextBlock Text="Gerenciar Mods" FontSize="26" FontWeight="SemiBold" Foreground="#F5F7FB" />
+        <TextBlock Margin="0,8,0,0" Text="Instalar, ativar, desativar e ordenar mods do Kingdom Hearts." Foreground="#AAB5C6" FontSize="14" TextWrapping="Wrap" />
+      </StackPanel>
+
+      <!-- Lista de mods -->
+      <Border Grid.Row="2" Background="#111B29" BorderBrush="#26374E" BorderThickness="1" CornerRadius="8">
+        <ListBox ItemsSource="{Binding Mods}" SelectedItem="{Binding SelectedMod}" Background="Transparent" BorderThickness="0" Padding="8">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:ModViewModel">
+              <Border Padding="12,10" Background="#182435" CornerRadius="6" Margin="0,0,0,6">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                  </Grid.ColumnDefinitions>
+                  <StackPanel Grid.Column="0">
+                    <TextBlock Text="{Binding Name}" Foreground="#F5F7FB" FontSize="14" FontWeight="SemiBold" />
+                    <TextBlock Margin="0,4,0,0" Text="{Binding Description}" Foreground="#AAB5C6" FontSize="12" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <ToggleButton Grid.Column="1" Content="{Binding IsEnabled, Converter={StaticResource BoolToToggleTextConverter}}" Command="{Binding $parent[ListBox].DataContext.ToggleModCommand}" CommandParameter="{Binding}" Padding="10,6" Background="#3978E6" BorderThickness="0" CornerRadius="4" Foreground="White" FontSize="11" Margin="12,0,0,0" />
+                  <Button Grid.Column="2" Content="Remover" Command="{Binding $parent[ListBox].DataContext.RemoveModCommand}" CommandParameter="{Binding}" Padding="8,6" Background="#FF5252" BorderThickness="0" CornerRadius="4" Foreground="White" FontSize="11" Margin="8,0,0,0" />
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </Border>
+    </Grid>
+
+    <!-- Rodapé -->
+    <Border Grid.Row="2" Padding="24,12" Background="#0A101A" BorderBrush="#26354A" BorderThickness="0,1,0,0">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock Grid.Column="0" Text="{Binding StatusText}" Foreground="#718099" FontSize="11" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" Text="v25.02.10.0-local" Foreground="#718099" FontSize="11" VerticalAlignment="Center" Margin="0,0,16,0" />
+        <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+          <Button Content="Instalar Mod (ZIP)" Command="{Binding InstallModCommand}" Padding="0" Margin="0,0,16,0" Background="Transparent" BorderThickness="0" Foreground="#8FB9F8" FontSize="11" Cursor="Hand" />
+          <Button Content="Sair" Command="{Binding ExitCommand}" Padding="0" Margin="0,0,0,0" Background="Transparent" BorderThickness="0" Foreground="#718099" FontSize="11" Cursor="Hand" />
+        </StackPanel>
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
