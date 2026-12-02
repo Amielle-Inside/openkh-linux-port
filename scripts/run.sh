@@ -5,7 +5,7 @@
 # Executa ferramentas do OpenKH compiladas nativamente para Linux.
 # Suporta controle por agentes de automação via argumentos e variáveis de ambiente.
 #
-# Uso: ./run-openkh.sh <comando> [opções]
+# Uso: ./scripts/run.sh <comando> [opções]
 #
 # Comandos disponíveis:
 #   cli <cmd>     - Executa um comando CLI headless
@@ -16,9 +16,9 @@
 #
 # Variáveis de ambiente suportadas:
 #   OPENKH_PORT_DIR   - Diretório base do port (padrão: diretório do script)
-#   OPENKH_GAME_DIR   - Diretório do jogo KH2 (padrão: /run/media/system/consoles/steamapps/common/KINGDOM HEARTS -HD 1.5+2.5 ReMIX-/)
+#   OPENKH_GAME_DIR   - Diretório do jogo KH2 (obrigatório para operações de jogo; sem padrão)
 #   OPENKH_VERBOSE    - 1 para saída detalhada
-#   OPENKH_WINEPREFIX - Prefixo Wine para ferramentas GUI
+#   OPENKH_WINEPREFIX - Prefixo Wine para rodar o *jogo* (não a GUI)
 ##############################################################################
 
 set -euo pipefail
@@ -26,7 +26,7 @@ set -euo pipefail
 VERBOSE="${OPENKH_VERBOSE:-0}"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PORT_DIR="${OPENKH_PORT_DIR:-$(cd "$SCRIPT_DIR/.." && pwd)}"
-GAME_DIR="${OPENKH_GAME_DIR:-/run/media/system/consoles/steamapps/common/KINGDOM HEARTS -HD 1.5+2.5 ReMIX-}"
+GAME_DIR="${OPENKH_GAME_DIR:-}"
 WINEPREFIX="${OPENKH_WINEPREFIX:-$PORT_DIR/../.wineprefix}"
 BIN_DIR="$PORT_DIR/bin"
 
@@ -57,10 +57,12 @@ Modo agente (CLI):
 
 Modo UI (nativa, Wayland-first com fallback XWayland):
   $0 ui dpdviewer          Abre o DPD Viewer nativo (Avalonia)
+  $0 ui launcher           Abre o Launcher nativo
+  $0 ui modmanager         Abre o Mods Manager nativo (Caminho A)
 
 Variáveis de ambiente:
   OPENKH_PORT_DIR      Diretório base do port (padrão: $PORT_DIR)
-  OPENKH_GAME_DIR      Diretório do jogo KH2 (padrão: /run/media/system/consoles/steamapps/common/KINGDOM HEARTS -HD 1.5+2.5 ReMIX-/)
+  OPENKH_GAME_DIR      Diretório do jogo KH2 (obrigatório para operações de jogo; sem padrão)
   OPENKH_VERBOSE       1 para saída detalhada (padrão: 0)
   OPENKH_BACKEND       auto|wayland|x11 (padrão: auto)
   OPENKH_WINEPREFIX    Prefixo Wine (apenas para rodar o *jogo*, não a GUI)
@@ -107,22 +109,42 @@ cmd_ui() {
     exit 1
   fi
 
+  shift || true
+
   case "$tool" in
     dpdviewer)
       log "Abrindo DPD Viewer nativo (Avalonia, sem Wine)..."
       LAUNCHER="$PORT_DIR/dist/dpdviewer/openkh-dpdviewer.sh"
       if [[ -x "$LAUNCHER" ]]; then
-        "$LAUNCHER" "${@:2}"
+        "$LAUNCHER" "$@"
       else
-        log "AVISO: Launcher .sh não encontrado. Executando via dotnet run..."
-        export DOTNET_ROOT="$PORT_DIR/dotnet-sdk-8.0.416"
-        export PATH="$PORT_DIR/dotnet-sdk-8.0.416:$PATH"
-        dotnet run --project "$PORT_DIR/src/OpenKh.Gui.DpdViewer/OpenKh.Gui.DpdViewer.csproj" --configuration Release "${@:2}"
+        log "AVISO: Launcher .sh não encontrado. Execute primeiro: make publish APP=dpdviewer"
+        exit 1
+      fi
+      ;;
+    launcher)
+      log "Abrindo Launcher nativo (Avalonia, sem Wine)..."
+      LAUNCHER="$PORT_DIR/dist/launcher/openkh-launcher.sh"
+      if [[ -x "$LAUNCHER" ]]; then
+        "$LAUNCHER" "$@"
+      else
+        log "AVISO: Launcher .sh não encontrado. Execute primeiro: make publish APP=launcher"
+        exit 1
+      fi
+      ;;
+    modmanager)
+      log "Abrindo Mods Manager nativo (Avalonia, sem Wine)..."
+      LAUNCHER="$PORT_DIR/dist/modmanager/openkh-modmanager.sh"
+      if [[ -x "$LAUNCHER" ]]; then
+        "$LAUNCHER" "$@"
+      else
+        log "AVISO: Launcher .sh não encontrado. Execute primeiro: make publish APP=modmanager"
+        exit 1
       fi
       ;;
     *)
       log "ERRO: Ferramenta '$tool' não reconhecida."
-      log "Ferramentas disponíveis: dpdviewer (GUI nativa)."
+      log "Ferramentas disponíveis: dpdviewer, launcher, modmanager (GUI nativas)."
       log "Nota: Wine só pode rodar o *jogo* do usuário, não a GUI do OpenKH."
       exit 1
       ;;
@@ -142,7 +164,7 @@ cmd_build() {
 # Dispatch
 case "${1:-help}" in
   cli)      cmd_cli "${2:-}" "${@:3}" ;;
-  ui)       cmd_ui "${2:-}" ;;
+  ui)       cmd_ui "${2:-}" "${@:3}" ;;
   install-deps) cmd_install_deps ;;
   build)        cmd_build ;;
   help|--help|-h) show_help ;;

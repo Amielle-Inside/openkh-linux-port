@@ -28,11 +28,14 @@ dotnet-sdk-*/
 
 # Logs e relatórios de teste (contêm caminhos de usuário e PIDs)
 logs/
-test-results/*.log
-test-results/*.png
-test-results/session-*.png
+test-results/**/*.log
+test-results/**/*.png
+test-results/**/*.jpg
+test-results/**/*.dmp
+test-results/**/*.trx
 *.dmp
-core*
+/core
+core.[0-9]*
 coredump*
 
 # Segredos

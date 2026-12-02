@@ -16,7 +16,8 @@
 
 set -uo pipefail
 
-MD_DIR="${1:-/run/media/system/consoles/games/archipelago/openkh/md}"
+PORT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
+MD_DIR="${1:-$PORT_DIR/md}"
 ENVIOS_LOG="$MD_DIR/ENVIOS.log"
 TS=$(date +%Y%m%d-%H%M)
 
