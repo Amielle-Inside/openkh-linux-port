@@ -43,6 +43,9 @@ if [[ "$CURRENT_COMMIT" != "$PIN_COMMIT" ]]; then
 fi
 
 echo "Aplicando patches do Caminho A em $MOD_DIR (pin: $PIN_COMMIT)"
+echo "=== Conteudo de $PATCH_DIR ==="
+ls -la "$PATCH_DIR"
+echo "================================"
 
 APLIED=0
 for patch in "$PATCH_DIR"/*.patch; do
